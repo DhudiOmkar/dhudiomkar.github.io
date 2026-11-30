@@ -1,0 +1,2 @@
+const b=document.querySelector('.menu'),l=document.querySelector('.links');if(b&&l){b.addEventListener('click',()=>{const o=l.classList.toggle('open');b.setAttribute('aria-expanded',String(o));b.setAttribute('aria-label',o?'Close navigation menu':'Open navigation menu')});l.addEventListener('click',e=>{if(e.target.matches('a')){l.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Open navigation menu')}})}const y=document.querySelector('#year');if(y)y.textContent=new Date().getFullYear();
+
