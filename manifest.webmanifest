@@ -1,0 +1,21 @@
+{
+  "name":"Dhudi Omkar - Data Science Portfolio",
+  "short_name":"Dhudi Omkar",
+  "description":"Marketing analytics, MMM case studies and an interactive budget calculator.",
+  "start_url":"./index.html",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#07110e",
+  "theme_color":"#07110e",
+  "icons":[
+    {"src":"app-icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"},
+    {"src":"app-icon-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"app-icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ],
+  "shortcuts":[
+    {"name":"MMM Calculator","url":"./mmm-demo.html"},
+    {"name":"Projects","url":"./projects.html"},
+    {"name":"Contact","url":"./contact.html"}
+  ]
+}
+

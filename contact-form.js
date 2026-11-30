@@ -1,0 +1,3 @@
+const contactForm=document.querySelector('#contact-form');
+if(contactForm){contactForm.addEventListener('submit',event=>{event.preventDefault();const data=new FormData(contactForm);if(data.get('website'))return;const address=[111,109,107,97,114,97,116,48,49,48,56,64,103,109,97,105,108,46,99,111,109].map(code=>String.fromCharCode(code)).join('');const subject=`Portfolio enquiry: ${data.get('topic')}`;const body=`Hello Omkar,\n\n${data.get('message')}\n\nRegards,\n${data.get('name')}\n${data.get('email')}`;document.querySelector('#form-status').textContent='Opening your email application. Please review the message before sending.';window.location.href=`mailto:${address}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`})}
+
