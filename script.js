@@ -11,7 +11,7 @@ const savedTheme=localStorage.getItem('portfolio-theme');
 if(savedTheme==='light')document.documentElement.dataset.theme='light';
 const nav=document.querySelector('.nav');
 if(nav){const themeButton=document.createElement('button');themeButton.className='theme-toggle';themeButton.type='button';const paintThemeButton=()=>{const light=document.documentElement.dataset.theme==='light';themeButton.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');themeButton.setAttribute('aria-pressed',String(light));themeButton.innerHTML=`<span class="theme-icon" aria-hidden="true">${light?'☾':'☀'}</span><span class="theme-label">${light?'Dark':'Light'}</span>`};paintThemeButton();themeButton.addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';localStorage.setItem('portfolio-theme',light?'light':'dark');paintThemeButton()});nav.appendChild(themeButton)}
-const revealItems=[...document.querySelectorAll('.project,.quick-card,.current-grid article,.timeline-item,.evidence-card,.contact-card')];
+const revealItems=[...document.querySelectorAll('.project,.quick-card,.current-grid article,.timeline-item,.evidence-card,.contact-card,.calm-lab-card,.calm-project,.calm-expertise-list>div')];
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){revealItems.forEach(item=>item.classList.add('reveal'));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target)}}),{threshold:.12});revealItems.forEach(item=>observer.observe(item))}
 
 // Keep the two MMM tools together and expose them through one clear navigation item.
@@ -24,4 +24,17 @@ if(primaryNav&&!primaryNav.querySelector('a[href^="mmm-lab.html"]')){
   labLink.textContent='MMM Lab';
   const contactLink=primaryNav.querySelector('.contact-link');
   primaryNav.insertBefore(labLink,contactLink||null);
+}
+
+// Offer the polished case study as a recruiter-friendly download.
+if(location.pathname.endsWith('/case-study-mmm.html')||location.pathname.endsWith('case-study-mmm.html')){
+  const caseActions=document.querySelector('.case-body .actions');
+  if(caseActions&&!caseActions.querySelector('[href="Dhudi-Omkar-MMM-Case-Study.pdf"]')){
+    const download=document.createElement('a');
+    download.className='button';
+    download.href='Dhudi-Omkar-MMM-Case-Study.pdf';
+    download.download='Dhudi-Omkar-MMM-Case-Study.pdf';
+    download.textContent='Download case study PDF ↓';
+    caseActions.appendChild(download);
+  }
 }
