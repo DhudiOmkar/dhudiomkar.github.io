@@ -13,3 +13,15 @@ const nav=document.querySelector('.nav');
 if(nav){const themeButton=document.createElement('button');themeButton.className='theme-toggle';themeButton.type='button';const paintThemeButton=()=>{const light=document.documentElement.dataset.theme==='light';themeButton.setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');themeButton.setAttribute('aria-pressed',String(light));themeButton.innerHTML=`<span class="theme-icon" aria-hidden="true">${light?'☾':'☀'}</span><span class="theme-label">${light?'Dark':'Light'}</span>`};paintThemeButton();themeButton.addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';localStorage.setItem('portfolio-theme',light?'light':'dark');paintThemeButton()});nav.appendChild(themeButton)}
 const revealItems=[...document.querySelectorAll('.project,.quick-card,.current-grid article,.timeline-item,.evidence-card,.contact-card')];
 if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){revealItems.forEach(item=>item.classList.add('reveal'));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target)}}),{threshold:.12});revealItems.forEach(item=>observer.observe(item))}
+
+// Keep the two MMM tools together and expose them through one clear navigation item.
+document.querySelectorAll('a[href="mmm-demo.html"]').forEach(link=>link.href='mmm-lab.html#budget');
+document.querySelectorAll('a[href="diagnostics-demo.html"]').forEach(link=>link.href='mmm-lab.html#diagnostics');
+const primaryNav=document.querySelector('#nav-links');
+if(primaryNav&&!primaryNav.querySelector('a[href^="mmm-lab.html"]')){
+  const labLink=document.createElement('a');
+  labLink.href='mmm-lab.html';
+  labLink.textContent='MMM Lab';
+  const contactLink=primaryNav.querySelector('.contact-link');
+  primaryNav.insertBefore(labLink,contactLink||null);
+}
