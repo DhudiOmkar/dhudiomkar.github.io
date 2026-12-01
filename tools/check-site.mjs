@@ -8,6 +8,8 @@ for(const file of htmlFiles){
   const source=fs.readFileSync(path.join(root,file),'utf8');
   if(!/<title>.+<\/title>/is.test(source))failures.push(`${file}: missing title`);
   if(!/name=["']viewport["']/i.test(source))failures.push(`${file}: missing viewport`);
+  if(!/name=["']description["']/i.test(source)&&file!=='offline.html'&&file!=='404.html')failures.push(`${file}: missing description`);
+  if(/<img\b/i.test(source)&&!/<img\b[^>]*\balt=["'][^"']*["']/i.test(source))failures.push(`${file}: image missing alt text`);
   for(const match of source.matchAll(/(?:href|src)=["']([^"'#?]+)["']/gi)){
     const target=match[1];
     if(/^(?:https?:|mailto:|tel:|data:|javascript:|\/)/i.test(target))continue;
@@ -19,4 +21,3 @@ const manifest=JSON.parse(fs.readFileSync(path.join(root,'manifest.webmanifest')
 for(const icon of manifest.icons||[]){if(!fs.existsSync(path.join(root,icon.src)))failures.push(`manifest: missing ${icon.src}`)}
 if(failures.length){console.error(failures.join('\n'));process.exit(1)}
 console.log(`Checked ${htmlFiles.length} pages: all local links and required metadata are valid.`);
-
