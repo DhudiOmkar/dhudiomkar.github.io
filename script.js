@@ -7,4 +7,9 @@ let installPrompt;const installButton=document.querySelector('#install-app');
 window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;if(installButton)installButton.hidden=false});
 if(installButton){installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true})}
 if(!document.querySelector('script[src="analytics.js"]')){const analytics=document.createElement('script');analytics.src='analytics.js';document.head.appendChild(analytics)}
-
+const savedTheme=localStorage.getItem('portfolio-theme');
+if(savedTheme==='light')document.documentElement.dataset.theme='light';
+const nav=document.querySelector('.nav');
+if(nav){const themeButton=document.createElement('button');themeButton.className='theme-toggle';themeButton.type='button';themeButton.setAttribute('aria-label','Switch colour theme');themeButton.innerHTML='<span aria-hidden="true">◐</span><span class="theme-label">Theme</span>';themeButton.addEventListener('click',()=>{const light=document.documentElement.dataset.theme!=='light';document.documentElement.dataset.theme=light?'light':'dark';localStorage.setItem('portfolio-theme',light?'light':'dark');themeButton.setAttribute('aria-pressed',String(light))});themeButton.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='light'));nav.appendChild(themeButton)}
+const revealItems=[...document.querySelectorAll('.project,.quick-card,.current-grid article,.timeline-item,.evidence-card,.contact-card')];
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){revealItems.forEach(item=>item.classList.add('reveal'));const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('revealed');observer.unobserve(entry.target)}}),{threshold:.12});revealItems.forEach(item=>observer.observe(item))}
