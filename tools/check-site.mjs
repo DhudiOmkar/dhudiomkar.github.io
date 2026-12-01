@@ -9,7 +9,11 @@ for(const file of htmlFiles){
   if(!/<title>.+<\/title>/is.test(source))failures.push(`${file}: missing title`);
   if(!/name=["']viewport["']/i.test(source))failures.push(`${file}: missing viewport`);
   if(!/name=["']description["']/i.test(source)&&file!=='offline.html'&&file!=='404.html')failures.push(`${file}: missing description`);
+  if(!/<h1\b/i.test(source)&&!['offline.html','mmm-demo.html','diagnostics-demo.html'].includes(file))failures.push(`${file}: missing h1`);
+  if(!/rel=["']canonical["']/i.test(source)&&!['offline.html','404.html','mmm-demo.html','diagnostics-demo.html'].includes(file))failures.push(`${file}: missing canonical`);
   if(/<img\b/i.test(source)&&!/<img\b[^>]*\balt=["'][^"']*["']/i.test(source))failures.push(`${file}: image missing alt text`);
+  const ids=[...source.matchAll(/\bid=["']([^"']+)["']/gi)].map(match=>match[1]);
+  for(const id of new Set(ids)){if(ids.filter(value=>value===id).length>1)failures.push(`${file}: duplicate id ${id}`)}
   for(const match of source.matchAll(/(?:href|src)=["']([^"'#?]+)["']/gi)){
     const target=match[1];
     if(/^(?:https?:|mailto:|tel:|data:|javascript:|\/)/i.test(target))continue;
