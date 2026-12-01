@@ -49,6 +49,16 @@ document.querySelectorAll('.footer .socials').forEach(group=>{
   }
 });
 
+// Keep the recruiter journey discoverable without crowding the primary navigation.
+if(location.pathname.endsWith('/index.html')||location.pathname.endsWith('/')||location.pathname===''){
+  const homeSocials=document.querySelector('.footer .socials');
+  if(homeSocials&&!homeSocials.querySelector('a[href="start-here.html"]')){
+    const start=document.createElement('a');start.href='start-here.html';start.textContent='Start here';
+    const recruiter=document.createElement('a');recruiter.href='recruiter.html';recruiter.textContent='Recruiter view';
+    homeSocials.prepend(recruiter);homeSocials.prepend(start);
+  }
+}
+
 // Full keyboard behaviour for the MMM Lab tab interface.
 const labTabs=[...document.querySelectorAll('[role="tab"]')];
 labTabs.forEach((tab,index)=>tab.addEventListener('keydown',event=>{

@@ -1,0 +1,5 @@
+channel,posterior_mean,credible_low_90,credible_high_90,synthetic_contribution_index
+Search,0.3391,0.2719,0.4096,20.02
+Social,0.2401,0.1944,0.2864,14.63
+Video,0.2896,0.2312,0.3454,18.06
+Display,0.1495,0.1201,0.1792,9.02
