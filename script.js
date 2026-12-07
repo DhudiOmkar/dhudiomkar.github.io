@@ -1,6 +1,20 @@
 const menuButton=document.querySelector('.menu');
 const navLinks=document.querySelector('.links');
-if(menuButton&&navLinks){menuButton.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu')});navLinks.addEventListener('click',event=>{if(event.target.matches('a')){navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open navigation menu')}})}
+if(menuButton&&navLinks){
+  const setMenuOpen=open=>{
+    navLinks.classList.toggle('open',open);
+    menuButton.setAttribute('aria-expanded',String(open));
+    menuButton.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');
+  };
+  menuButton.addEventListener('click',()=>setMenuOpen(!navLinks.classList.contains('open')));
+  navLinks.addEventListener('click',event=>{if(event.target.closest('a'))setMenuOpen(false)});
+  menuButton.closest('nav')?.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&navLinks.classList.contains('open')){
+      setMenuOpen(false);
+      menuButton.focus();
+    }
+  });
+}
 const year=document.querySelector('#year');if(year)year.textContent=new Date().getFullYear();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
 let installPrompt;const installButton=document.querySelector('#install-app');
@@ -18,6 +32,13 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 document.querySelectorAll('a[href="mmm-demo.html"]').forEach(link=>link.href='mmm-lab.html#budget');
 document.querySelectorAll('a[href="diagnostics-demo.html"]').forEach(link=>link.href='mmm-lab.html#diagnostics');
 const primaryNav=document.querySelector('#nav-links');
+if(primaryNav&&!primaryNav.querySelector('a[href="products.html"]')){
+  const productsLink=document.createElement('a');
+  productsLink.href='products.html';
+  productsLink.textContent='Products';
+  const demoLink=primaryNav.querySelector('a[href="https://mmm-studio-demo.pages.dev/"]');
+  primaryNav.insertBefore(productsLink,demoLink||primaryNav.querySelector('.contact-link'));
+}
 if(primaryNav&&!primaryNav.querySelector('a[href^="mmm-lab.html"]')){
   const labLink=document.createElement('a');
   labLink.href='mmm-lab.html';
